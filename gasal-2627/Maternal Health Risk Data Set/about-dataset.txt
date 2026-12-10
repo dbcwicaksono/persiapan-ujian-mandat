@@ -1,0 +1,8 @@
+Dataset Information
+Additional Information
+
+Age, Systolic Blood Pressure as SystolicBP, Diastolic BP as DiastolicBP, Blood Sugar as BS, Body Temperature as BodyTemp, HeartRate and RiskLevel. All these are the responsible and significant risk factors for maternal mortality, that is one of the main concern of SDG of UN.
+
+Has Missing Values?
+
+No
