@@ -51,13 +51,77 @@ Setiap folder dataset di `gasal-2627/` berisi satu CSV dan `about-dataset.txt`
 ## Persiapan paket
 
 ```r
-paket <- c("tidyverse", "car", "haven", "lmtest")
+paket <- c("tidyverse", "lmtest", "car")
 install.packages(paket)
 
 library(tidyverse)
-library(car)
 library(lmtest)
-library(haven)
+library(car)
+```
+
+Untuk memastikan ketiga paket siap dipakai, salin skrip berikut ke RStudio
+(simpan sebagai `uji-paket.R` bila mau). Skrip ini membuat data simulasi lalu
+menjalankan EDA, visualisasi, korelasi Pearson, regresi linier, dan uji asumsi.
+
+```r
+# uji-paket.R
+# Uji cepat kesiapan paket: tidyverse, lmtest, car.
+# Alur: data simulasi -> EDA -> visualisasi -> regresi linier -> uji asumsi.
+
+## 1. Panggil paket -----------------------------------------------------------
+library(tidyverse)  # dplyr, ggplot2, readr, dll.
+library(lmtest)     # bptest(), dwtest()
+library(car)        # vif()
+
+cat("Versi paket yang dipakai:\n")
+cat("  tidyverse", as.character(packageVersion("tidyverse")), "\n")
+cat("  lmtest   ", as.character(packageVersion("lmtest")), "\n")
+cat("  car      ", as.character(packageVersion("car")), "\n\n")
+
+## 2. Data simulasi -----------------------------------------------------------
+set.seed(123)
+n <- 60
+
+data <- tibble(
+  kelompok = rep(c("Kontrol", "Perlakuan"), each = n / 2),
+  x = round(runif(n, 10, 40), 1)
+) %>%
+  mutate(y = 5 + 1.2 * x + if_else(kelompok == "Perlakuan", 4, 0) + rnorm(n, 0, 3))
+
+## 3. EDA ---------------------------------------------------------------------
+glimpse(data)
+summary(data)
+
+data %>% count(kelompok)
+colSums(is.na(data))
+
+## 4. Visualisasi -------------------------------------------------------------
+p <- ggplot(data, aes(x = x, y = y, color = kelompok)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Hubungan x dan y menurut kelompok",
+    x = "x (satuan)",
+    y = "y (satuan)"
+  )
+
+# Simpan ke folder sementara agar repo tetap bersih.
+ggsave(file.path(tempdir(), "uji-paket.png"), p, width = 6, height = 4, dpi = 100)
+
+## 5. Korelasi Pearson --------------------------------------------------------
+cor.test(data$x, data$y)
+
+## 6. Regresi linier ----------------------------------------------------------
+model <- lm(y ~ x + kelompok, data = data)
+summary(model)
+
+## 7. Uji asumsi --------------------------------------------------------------
+shapiro.test(residuals(model))  # normalitas residual
+bptest(model)                   # homoskedastisitas
+dwtest(model)                   # autokorelasi
+vif(model)                      # multikolinearitas
+
+cat("\nSelesai: tidyverse, lmtest, dan car berjalan tanpa error.\n")
 ```
 
 ## Mengimpor data
