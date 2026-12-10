@@ -15,7 +15,7 @@ persiapan-ujian-mandat/
 │   ├── data-diabetes.csv
 │   ├── data-media-sosial.csv
 │   └── data-taiwan.csv
-├── gasal-2627/                          # Semester Gasal 2026/2027
+├── _gasal-2627/                         # Semester Gasal 2026/2027
 │   ├── lkm-ujian-praktikum-r.docx
 │   ├── Gym Members Exercise Dataset/
 │   ├── Heart Failure Dataset/
@@ -25,7 +25,7 @@ persiapan-ujian-mandat/
 └── README.md
 ```
 
-Setiap folder dataset di `gasal-2627/` berisi satu CSV dan `about-dataset.txt`
+Setiap folder dataset di `_gasal-2627/` berisi satu CSV dan `about-dataset.txt`
 (deskripsi kolom dari sumber dataset).
 
 ## Dataset
@@ -38,7 +38,7 @@ Setiap folder dataset di `gasal-2627/` berisi satu CSV dan `about-dataset.txt`
 | `data-media-sosial.csv` | 705 | 13 | Penggunaan media sosial vs kesehatan mental mahasiswa |
 | `data-taiwan.csv` | 7.770 | 5 | Tinggi, berat, BMI, jenis kelamin |
 
-### Gasal 2026/2027 (`gasal-2627/`)
+### Gasal 2026/2027 (`_gasal-2627/`)
 
 | CSV | Baris | Kolom | Isi singkat |
 | --- | ---: | ---: | --- |
@@ -131,10 +131,10 @@ Gunakan `/` (bukan `\`) agar skrip tetap jalan di R/RStudio.
 
 ```r
 # Gasal 2026/2027
-data <- read.csv("gasal-2627/Heart Failure Dataset/Heart Failure Dataset.csv")
+data <- read.csv("_gasal-2627/Heart Failure Dataset/Heart Failure Dataset.csv")
 
 # atau dengan readr
-data <- read_csv("gasal-2627/Heart Failure Dataset/Heart Failure Dataset.csv")
+data <- read_csv("_gasal-2627/Heart Failure Dataset/Heart Failure Dataset.csv")
 ```
 
 Jalankan R/RStudio dengan working directory di root repo (misalnya buka file
